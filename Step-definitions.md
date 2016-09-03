@@ -104,6 +104,60 @@ public void iIntroduceAsPassword(String password)
 }
 ```
 
-The regular expression associated to the step definition contains `(.+)`. Like this, when the step definition matches the corresponding step in the scenario, it will also extract the text captured text defined in the regular expression, in the example, the one between parenthesis. Each group matched in the regular expression will be cast and passed as parameter to the step definition. Methods declaring a step definition can take parameters of type: `String` and all primitive types (and their associated equivalent classes).
+The regular expression associated to the step definition contains `(.+)`. Like this, when the step definition matches the corresponding step in the scenario, it will also extract the text captured text defined in the regular expression, in the example, the one between parenthesis. Each group matched in the regular expression will be cast and passed as parameter to the step definition. Methods declaring a step definition can take parameters of type: `String`, all primitive types (and their associated equivalent classes) and `DataTable`.
+
+#### Multiline arguments
+The Gherkin language allows to define two types of special arguments for steps: `DocString` and `DataTable`. If a step contains one of these type of arguments, they will be passed as the last parameter to the matched step definition.
+
+##### DocString
+The special parameter `DocString` will be passed to the matched method as a `String` parameter. For example:
+
+```gherkin
+    Given an email with the content:
+        """
+        Subject
+        ===============
+        This is the body of the email. It contains the
+        message’s text, images and other data (such as
+        attachments)
+        """
+```
+
+Will be received as:
+
+```java
+@Given("^an email with the content$")
+public void anEmailWithTheContent(String email)
+{
+    // ...
+}
+```
+
+##### DataTable
+The special parameter `DataTable` will be passed to the matched method as a list of `TableRow` objects. For example:
+
+```gherkin
+    Given the following credentials:
+        | name  | password |
+        | admin | 1234     |
+        | guest | 5678     |
+        | root  | 0000     |
+```
+
+Will be received as:
+
+```java
+@Given("^the following credentials$")
+public void theFollowingCredentials(List<TableRow> credentials)
+{
+    for (TableRow row : credentials)
+    {
+        for (TableCell cell : row.getCells())
+        {
+            String value = cell.getValue();
+        }
+    }
+}
+```
 
 Next chapter: [Espresso support](https://github.com/mauriciotogneri/green-coffee/wiki/Espresso-support)
