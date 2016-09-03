@@ -66,7 +66,7 @@ If a verification is not fulfilled, an exception will be thrown and the test for
 #### Lists
 All the previous methods are used to act on UI components such as `TextView`, `EditText`, `CheckBox`, `Button`, etc. However, when it comes to interact with list views, we need to access elements inside of them in a different way.
 
-Let's imagine we have a list view that will display objects of the class `Contact`. In order to obtain a reference on an element in the list, we have to create a custom matcher:
+Let's imagine we have a list view that displays objects of the class `Contact`. In order to obtain a reference on an element in the list, we have to create a custom matcher:
 
 ```java
 public class ContactMatcher extends DataMatcher<Contact, String>
