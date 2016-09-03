@@ -1,4 +1,6 @@
-Although you can choose how to interact with the UI once a step definition is invoked, the library includes a set of methods that makes it more readable using [Espresso](https://google.github.io/android-testing-support-library/docs/espresso/). You can choose to use these helper methods, use directly Espresso or use any other mechanism. A class that extends from `GreenCoffeeSteps` will have access to the following methods:
+Although you can choose how to interact with the UI once a step definition is invoked, the library includes a set of methods that makes it more readable using [Espresso](https://google.github.io/android-testing-support-library/docs/espresso/). You can choose to use these helper methods, use directly Espresso or use any other mechanism.
+
+A class that extends from `GreenCoffeeSteps` will have access to the following methods:
 
 * `onViewWithId(int resourceId)`
 * `onViewWithText(int resourceId)`
