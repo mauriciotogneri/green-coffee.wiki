@@ -104,7 +104,7 @@ public void iIntroduceAsPassword(String password)
 }
 ```
 
-The regular expression associated to the step definition contains `(.+)`. Like this, when the step definition matches the corresponding step in the scenario, it will also extract the text captured text defined in the regular expression, in the example, the one between parenthesis. Each group matched in the regular expression will be cast and passed as parameter to the step definition. Methods declaring a step definition can take parameters of type: `String`, all primitive types (and their associated equivalent classes) and `DataTable`.
+The regular expression associated to the step definition contains `(.+)`. In this way, when the step definition matches the corresponding step in the scenario, it will also extract the text captured text defined in the regular expression, in the example, the one between parenthesis. Each group matched in the regular expression will be cast and passed as parameter to the step definition. Methods declaring a step definition can take parameters of type: `String`, all primitive types (and their associated equivalent classes) and `DataTable`.
 
 #### Multiline arguments
 The Gherkin language allows to define two types of special arguments for steps: `DocString` and `DataTable`. If a step contains one of these type of arguments, they will be passed as the last parameter to the matched step definition.
