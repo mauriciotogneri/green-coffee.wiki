@@ -1,4 +1,4 @@
-**Green Coffee** is an Android library that allows you to run Cucumber scenarios in your instrumentation tests.
+**Green Coffee** is an Android library that allows you to run [Cucumber](https://github.com/cucumber/cucumber) scenarios in your instrumentation tests.
 
 ## Step definitions
 Methods used as step definitions can be declared using the following annotations:
