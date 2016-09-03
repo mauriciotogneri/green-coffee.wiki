@@ -32,7 +32,13 @@ public class LoginFeatureTest extends GreenCoffeeTest
 }
 ```
 
-Be aware that all test definitions have to use the annotation `@RunWith(Parameterized.class)` and extend from `GreenCoffeeTest`.
+Be aware that all test definitions have to use the annotation `@RunWith(Parameterized.class)`, extend from `GreenCoffeeTest` and have the following constructor:
+```java
+public TestDefinitionClass(Scenario scenario)
+{
+    super(scenario);
+}
+```
 
 #### Activity declaration
 In the previous example we can see that the tests will be executed using an instance of the activity `LoginActivity`:
