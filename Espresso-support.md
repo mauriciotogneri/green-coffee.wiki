@@ -53,3 +53,30 @@ view.contains("...");
 
 If a verification is not fulfilled, an exception will be thrown and the test for the scenario will be marked as failed.
 
+#### Lists
+All the previous methods are used to act on UI components such as `TextView`, `EditText`, `CheckBox`, `Button`, etc. However, when it comes to interact with list views, we need to access elements inside of them in a different way.
+
+Let's imagine we have a list view that will display objects of the class `Contact`. In order to obtain a reference on an element in the list, we have to create a custom matcher:
+
+```java
+public class ContactMatcher extends DataMatcher<Contact, String>
+{
+    public ContactMatcher(int resourceId)
+    {
+        super(resourceId);
+    }
+
+    @Override
+    public Class<Contact> dataClass()
+    {
+        return Contact.class;
+    }
+
+    @Override
+    public boolean matches(Contact contact, String content)
+    {
+        return contact.name().equals(content);
+    }
+}
+```
+
