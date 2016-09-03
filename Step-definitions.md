@@ -83,7 +83,7 @@ What it counts is that the regular expression declared in the step definition ma
 Each of the annotations used to declare a step definition take a string as a parameter. This string represents the regular expression used to match the steps in the scenarios. In order to avoid false positives, a good recommendation is to start all regular expressions with `^` and end them with `$`.
 
 #### Method name
-You can name your methods as you want, although to be consistent a good recommendation is to name them based on the regular expression associated. For example:
+You can name your methods as you want, although to be consistent, a good recommendation is to name them based on the regular expression associated. For example:
 
 ```java
 @Given("^I see an empty login form$")
