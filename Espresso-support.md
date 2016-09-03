@@ -96,7 +96,7 @@ Then we can use it to obtain an object of the class `ActionableData` and perform
 @Given("...")
 public void someMethod()
 {
-    DataMatcher<Contact, String> contactMatcher = new ContactMatcher(R.id.contacts_list);
+    DataMatcher<Contact, String> contactMatcher = new ContactMatcher(R.id.contacts_list_view);
     ActionableData data = contactMatcher.withContent("...");
 
     data.click();
