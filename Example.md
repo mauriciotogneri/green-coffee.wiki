@@ -85,3 +85,5 @@ public class LoginSteps extends GreenCoffeeSteps
 This is how it looks when you run a more complex instrumentation test:
 
 ![Example](http://i.imgur.com/4rMK1KK.gif)
+
+Next chapter: [Installation](https://github.com/mauriciotogneri/green-coffee/wiki/Installation)
