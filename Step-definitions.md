@@ -77,7 +77,7 @@ Given I see an empty login form
 And I see an empty login form
 ```
 
-What it counts is that the regular expression declared in the step definition match the text after the keywords in the scenarios' steps.
+What it counts is that the regular expression declared in the step definition matches the text after the keywords in the scenarios' steps.
 
 #### Regular expression
 Each of the annotations used to declare a step definition take a string as a parameter. This string represents the regular expression used to match the steps in the scenarios. In order to avoid false positives, a good recommendation is to start all regular expressions with `^` and end them with `$`.
