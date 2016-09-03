@@ -19,40 +19,44 @@ public void someMethod()
 All these methods return an object of the class `ActionableView`. This object can perform actions on the view or verify some conditions. Let's see some examples:
 
 ```java
-ActionableView view = onViewWithId(...);
+@Given("...")
+public void someMethod()
+{
+    ActionableView view = onViewWithId(...);
 
-// action
-view.click();
-view.doubleClick();
-view.longClick();
-view.type("...");
-view.clearText();
-view.scrollTo();
-view.swipeUp();
-view.swipeDown();
-view.swipeLeft();
-view.swipeRight();
+    // action
+    view.click();
+    view.doubleClick();
+    view.longClick();
+    view.type("...");
+    view.clearText();
+    view.scrollTo();
+    view.swipeUp();
+    view.swipeDown();
+    view.swipeLeft();
+    view.swipeRight();
 
-// verification
-view.isDisplayed();
-view.isNotDisplayed();
-view.isCompletelyDisplayed();
-view.isEmpty();
-view.isNotEmpty();
-view.isSelected();
-view.isNotSelected();
-view.isChecked();
-view.isNotChecked();
-view.isFocusable();
-view.isNotFocusable();
-view.isClickable();
-view.isEnabled();
-view.isDisabled();
-view.doesNotExist();
-view.hasFocus();
-view.doesNotHaveFocus();
-view.hasErrorText("...");
-view.contains("...");
+    // verification
+    view.isDisplayed();
+    view.isNotDisplayed();
+    view.isCompletelyDisplayed();
+    view.isEmpty();
+    view.isNotEmpty();
+    view.isSelected();
+    view.isNotSelected();
+    view.isChecked();
+    view.isNotChecked();
+    view.isFocusable();
+    view.isNotFocusable();
+    view.isClickable();
+    view.isEnabled();
+    view.isDisabled();
+    view.doesNotExist();
+    view.hasFocus();
+    view.doesNotHaveFocus();
+    view.hasErrorText("...");
+    view.contains("...");
+}
 ```
 
 If a verification is not fulfilled, an exception will be thrown and the test for the scenario will be marked as failed.
@@ -84,3 +88,18 @@ public class ContactMatcher extends DataMatcher<Contact, String>
 }
 ```
 
+Then we can use it to obtain an object of the class `ActionableData` and perform operations on the matched UI component.
+
+```java
+@Given("...")
+public void someMethod()
+{
+    DataMatcher<Contact, String> contactMatcher = new ContactMatcher(R.id.contacts_list);
+    ActionableData data = contactMatcher.withContent("...");
+
+    data.click();
+    data.doubleClick();
+    data.longClick();
+    data.scrollTo();
+}
+```
