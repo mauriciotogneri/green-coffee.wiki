@@ -33,12 +33,24 @@ public class LoginFeatureTest extends GreenCoffeeTest
 ```
 
 Be aware that all test definitions have to use the annotation `@RunWith(Parameterized.class)`, extend from `GreenCoffeeTest` and have the following constructor:
+
 ```java
 public TestDefinitionClass(Scenario scenario)
 {
     super(scenario);
 }
 ```
+
+The parent class accepts an optional second parameter to indicate the folder where the screenshots will be stored in case that a scenario fails. For example:
+
+```java
+public TestDefinitionClass(Scenario scenario)
+{
+    super(scenario, "screenshots/login");
+}
+```
+
+In the previous example, if a scenario fails, Green Coffee will automatically take a screenshot and store it in the folder `screenshots/login`. This helps to find the bug in by seeing what was on the screen at the moment of failure.
 
 #### Activity declaration
 In the previous example we can see that the tests will be executed using an instance of the activity `LoginActivity`:
