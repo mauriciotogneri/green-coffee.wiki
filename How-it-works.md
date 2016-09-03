@@ -1,6 +1,6 @@
 In essence, Green Coffee is no more than a Cucumber test runner that you can use for your Android instrumentation tests. To understand this better, let's see the main components involved in a test execution:
 
-## Feature
+### Feature
 
 ## Instrumentation test
 
