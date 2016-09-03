@@ -50,7 +50,7 @@ public TestDefinitionClass(Scenario scenario)
 }
 ```
 
-In the previous example, if a scenario fails, Green Coffee will automatically take a screenshot and store it in the folder `screenshots/login`. This helps to find the bug in by seeing what was on the screen at the moment of failure.
+In the previous example, if a scenario fails, Green Coffee will automatically take a screenshot and store it in the folder `screenshots/login`. This helps to find the bug in by seeing what was on the screen at the moment of failure. If the screenshot folder is no declared, no screenshots will be taken in case of error.
 
 #### Activity declaration
 In the previous example we can see that the tests will be executed using an instance of the activity `LoginActivity`:
@@ -91,5 +91,16 @@ public static Iterable<Scenario> data() throws IOException
 In the previous example we load the features from a file in the assets folders and we return only the scenarios that have either the tag "@tag1" or "@tag2" (or both). If a scenario in the feature doesn't have any of those tags it will not be executed during the test.
 
 #### Step definitions declaration
+Each test definition should declared only one method with the annotation `@Test`. For example:
+
+```java
+@Test
+public void test()
+{
+    start(new LoginSteps());
+}
+```
+
+You can use any name for the method as long as it is the only one using the annotation and it must call the method `start` from the parent class. This method accepts a list of classes that contain the step definitions that will be used to match the steps in the scenarios.
 
 Next chapter: [Step definitions](https://github.com/mauriciotogneri/green-coffee/wiki/Step-definitions)
