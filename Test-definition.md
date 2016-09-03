@@ -63,7 +63,7 @@ public ActivityTestRule<LoginActivity> activity = new ActivityTestRule<>(LoginAc
 The declared activity will be used just as an entry point for the tests and of course we can start new activities during the tests.
 
 #### Feature declaration
-To declare the feature that will be used we have to declare a static method with the annotation `@Parameters` that returns the list of scenarios that will be used during the tests. From the previous example:
+To declare the feature that will be used we have to declare a static method with the annotation `@Parameters` that returns the list of scenarios that will be used during the tests. In our case:
 
 ```java
 @Parameters
@@ -91,7 +91,7 @@ public static Iterable<Scenario> data() throws IOException
 In the previous example we load the features from a file in the assets folders and we return only the scenarios that have either the tag `@tag1` or `@tag2` (or both). If a scenario in the feature doesn't have any of those tags it will not be executed during the test.
 
 #### Step definitions declaration
-Each test definition should declared only one method with the annotation `@Test`. From the example:
+Each test definition should declared only one method with the annotation `@Test`. In our case:
 
 ```java
 @Test
