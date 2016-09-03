@@ -93,6 +93,17 @@ public void iSeeAnEmptyLoginForm()
 }
 ```
 
-#### Parameters
+### Parameters
+Step definitions can take parameters based on how their regular expressions are declared. For example:
+
+```java
+@When("^I introduce as password (.+)$")
+public void iIntroduceAsPassword(String password)
+{
+    // ...
+}
+```
+
+The regular expression associated to the step definition contains `(.+)`. Like this, when the step definition matches the corresponding step in the scenario, it will also extract the text captured text defined in the regular expression, in the example, the one between parenthesis. Each group matched in the regular expression will be cast and passed as parameter to the step definition. Methods declaring a step definition can take parameters of type: `String` and all primitive types (and their associated equivalent classes).
 
 Next chapter: [Espresso support](https://github.com/mauriciotogneri/green-coffee/wiki/Espresso-support)
