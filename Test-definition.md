@@ -34,10 +34,18 @@ public class LoginFeatureTest extends GreenCoffeeTest
 
 Be aware that all test definitions have to use the annotation `@RunWith(Parameterized.class)` and extend from `GreenCoffeeTest`.
 
+#### Activity declaration
 In the previous example we can see that the tests will be executed using an instance of the activity `LoginActivity`:
+
 ```java
 @Rule
 public ActivityTestRule<LoginActivity> activity = new ActivityTestRule<>(LoginActivity.class);
 ```
+
+The declared activity will be used just as an entry point for the tests and of course we can start new activities during the tests.
+
+#### Feature declaration
+
+#### Step definitions declaration
 
 Next chapter: [Step definitions](https://github.com/mauriciotogneri/green-coffee/wiki/Step-definitions)
