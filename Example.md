@@ -1,3 +1,5 @@
+This page contains a small example so you can have a glimpse of how to use and what is possible to do with the library.
+
 Given the following feature:
 
 ```gherkin
