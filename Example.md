@@ -81,8 +81,7 @@ public class LoginSteps extends GreenCoffeeSteps
 }
 ```
 
-### Example
-This is how it looks when you run a more complex instrumentation test:
+And that's it, now you can create your own tests using Green Coffee. This is how it looks when you run a more complex test:
 
 ![Example](http://i.imgur.com/4rMK1KK.gif)
 
