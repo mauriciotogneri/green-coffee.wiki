@@ -75,7 +75,7 @@ public static Iterable<Scenario> data() throws IOException
 }
 ```
 
-To return the list of scenarios we use the class `GreenCoffeeConfig`. This class allows you to load the feature from a string, from a file, from a URL or from an input stream. This class also allows you to filter the scenarios based on their tags, for example:
+To return the list of scenarios we use the class `GreenCoffeeConfig`. This class allows you to load a feature from a string, from a file, from a URL or from an input stream. This class also allows you to filter the scenarios based on their tags, for example:
 
 ```java
 @Parameters
