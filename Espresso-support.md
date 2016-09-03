@@ -6,7 +6,7 @@ A class that extends from `GreenCoffeeSteps` will have access to the following m
 * `onViewWithText(int resourceId)`
 * `onViewWithText(String text)`
 
-These helper methods are used to obtain a reference to an object that can perform operations on a UI element. For example:
+These methods are used to obtain a reference to an object that can perform operations on a UI component. For example:
 
 ```java
 @Given("...")
