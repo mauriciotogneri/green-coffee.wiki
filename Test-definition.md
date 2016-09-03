@@ -50,7 +50,7 @@ public TestDefinitionClass(Scenario scenario)
 }
 ```
 
-In the previous example, if a scenario fails, Green Coffee will automatically take a screenshot and store it in the folder `screenshots/login`. This helps to find the bug in by seeing what was on the screen at the moment of failure. If the screenshot folder is no declared, no screenshots will be taken in case of error.
+In the previous example, if a scenario fails, Green Coffee will automatically take a screenshot and store it in the folder `screenshots/login`. This helps to find the bug by seeing what was on the screen at the moment of failure. If the screenshot folder is no declared, no screenshots will be taken in case of error.
 
 #### Activity declaration
 In the previous example we can see that the tests will be executed using an instance of the activity `LoginActivity`:
