@@ -1,4 +1,5 @@
-[Home](https://github.com/mauriciotogneri/green-coffee/wiki)
+[**Home**](https://github.com/mauriciotogneri/green-coffee/wiki)
+
 1. [**Example**](https://github.com/mauriciotogneri/green-coffee/wiki/Example)
 2. [**Installation**](https://github.com/mauriciotogneri/green-coffee/wiki/Installation)
 3. [**How it works**](https://github.com/mauriciotogneri/green-coffee/wiki/How-it-works)
