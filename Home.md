@@ -1,4 +1,4 @@
-**Green Coffee** is an Android library that allows you to run [Cucumber](https://github.com/cucumber/cucumber) scenarios in your instrumentation tests.
+**Green Coffee** is an library that allows you to run [Cucumber](https://github.com/cucumber/cucumber) test suites in your Android instrumentation tests. Cucumber allows you to write acceptance tests using Gherkin and Green Coffee executes those tests using the step definitions that you declare.
 
 ### Table of contents
 1. [**Example**](https://github.com/mauriciotogneri/green-coffee/wiki/Example)
