@@ -1,7 +1,7 @@
-A test definition is a class that extends from `GreenCoffeeTest` and it has three goals:
-* Declare the Activity that will be instantiated to run the test
+A test definition is a class that extends from `GreenCoffeeTest` and its goal is to declare:
+* The Activity that will be instantiated to run the test
 * The feature that will be parsed to extract the scenarios to execute
-* Declare the step definitions that will be used during the test
+* The step definitions that will be used during the test
 
 ### Example
 ```java
