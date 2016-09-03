@@ -38,11 +38,25 @@ public class LoginSteps extends GreenCoffeeSteps
 }
 ```
 
-Methods used as step definitions can be declared using the following annotations:
+A step definition method has the following template:
+
+```java
+@STEP_TYPE_ANNOTATION("REGULAR_EXPRESSION")
+public void NAME_OF_THE_METHOD()
+{
+    // interaction with UI
+    // verification of UI state
+}
+```
+
+#### Step type annotation
+Methods used as step definitions must be declared using the following annotations:
 * `Given`
 * `When`
 * `Then`
 * `And`
 * `But`
 
+Be aware that even though 
+ 
 Next chapter: [Espresso support](https://github.com/mauriciotogneri/green-coffee/wiki/Espresso-support)
