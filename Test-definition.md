@@ -1,5 +1,5 @@
 A test definition is a class that extends from `GreenCoffeeTest` and its goal is to declare:
-* The Activity that will be instantiated to run the test
+* The Activity that will be instantiated to run the tests
 * The feature that will be parsed to extract the scenarios to execute
 * The step definitions that will be used during the test
 
@@ -30,6 +30,14 @@ public class LoginFeatureTest extends GreenCoffeeTest
         start(new LoginSteps());
     }
 }
+```
+
+Be aware that all test definitions have to use the annotation `@RunWith(Parameterized.class)` and extend from `GreenCoffeeTest`.
+
+In the previous example we can see that the tests will be executed using an instance of the activity `LoginActivity`:
+```java
+@Rule
+public ActivityTestRule<LoginActivity> activity = new ActivityTestRule<>(LoginActivity.class);
 ```
 
 Next chapter: [Step definitions](https://github.com/mauriciotogneri/green-coffee/wiki/Step-definitions)
