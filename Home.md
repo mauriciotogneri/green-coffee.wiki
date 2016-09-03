@@ -102,10 +102,3 @@ Methods used as step definitions can be declared using the following annotations
 
 ## Espresso helper methods
 Green Coffee includes a set of methods that makes more readable the interaction with the UI components. More information in the [wiki](https://github.com/mauriciotogneri/green-coffee/wiki).
-
-## Installation
-Add the following dependency to your `build.gradle` file:
-
-```groovy
-compile 'com.mauriciotogneri:greencoffee:1.0.0'
-```
