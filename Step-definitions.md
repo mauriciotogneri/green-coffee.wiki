@@ -113,14 +113,14 @@ The Gherkin language allows to define two types of special arguments for steps: 
 The special parameter `DocString` will be passed to the matched method as a `String` parameter. For example:
 
 ```gherkin
-    Given an email with the content:
-        """
-        Subject
-        ===============
-        This is the body of the email. It contains the
-        message’s text, images and other data (such as
-        attachments)
-        """
+Given an email with the content:
+    """
+    Subject
+    ===============
+    This is the body of the email. It contains the
+    message’s text, images and other data (such as
+    attachments)
+    """
 ```
 
 Will be received as:
@@ -137,11 +137,11 @@ public void anEmailWithTheContent(String email)
 The special parameter `DataTable` will be passed to the matched method as a list of `TableRow` objects. For example:
 
 ```gherkin
-    Given the following credentials:
-        | name  | password |
-        | admin | 1234     |
-        | guest | 5678     |
-        | root  | 0000     |
+Given the following credentials:
+    | name  | password |
+    | admin | 1234     |
+    | guest | 5678     |
+    | root  | 0000     |
 ```
 
 Will be received as:
