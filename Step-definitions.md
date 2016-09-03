@@ -50,13 +50,33 @@ public void NAME_OF_THE_METHOD()
 ```
 
 #### Step type annotation
-Methods used as step definitions must be declared using the following annotations:
+Methods used as step definitions must be declared using one of the following annotations:
 * `Given`
 * `When`
 * `Then`
 * `And`
 * `But`
 
-Be aware that even though 
+Be aware that even though a step definition must have only one of them, the annotation itself is not used to match the steps. For example, the following step definition:
+
+```java
+@Given("^I see an empty login form$")
+public void iSeeAnEmptyLoginForm()
+{
+    // ...
+}
+```
+
+Will match both of the following steps:
+
+```gherkin
+Given I see an empty login form
+```
+
+```gherkin
+And I see an empty login form
+```
+
+What it counts is that the regular expression declared in the step definitions match the text after the keywords in the scenarios' steps.
  
 Next chapter: [Espresso support](https://github.com/mauriciotogneri/green-coffee/wiki/Espresso-support)
