@@ -51,6 +51,32 @@ public ActivityTestRule<LoginActivity> activity = new ActivityTestRule<>(LoginAc
 The declared activity will be used just as an entry point for the tests and of course we can start new activities during the tests.
 
 #### Feature declaration
+To declare the feature that will be used we have to declare a static method with the annotation `@Parameters` that returns the list of scenarios that will be used during the tests. In the previous example:
+
+```java
+@Parameters
+public static Iterable<Scenario> data() throws IOException
+{
+    return new GreenCoffeeConfig()
+                    .withFeatureFromAssets("assets/login.feature")
+                    .scenarios();
+}
+```
+
+To return the list of scenarios we use the class `GreenCoffeeConfig`. This class allows you to load the feature from a string, from a file, from a URL or from an input stream. This class also allows you to filter the scenarios based on their tags, for example:
+
+```java
+@Parameters
+public static Iterable<Scenario> data() throws IOException
+{
+    return new GreenCoffeeConfig()
+                    .withFeatureFromAssets("assets/login.feature")
+                    .withTags("@tag1", "@tag2")
+                    .scenarios();
+}
+```
+
+In the previous example we load the features from a file in the assets folders and we return only the scenarios that have either the tag "@tag1" or "@tag2" (or both). If a scenario in the feature doesn't have any of those tags it will not be executed during the test.
 
 #### Step definitions declaration
 
