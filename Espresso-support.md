@@ -50,3 +50,6 @@ view.doesNotHaveFocus();
 view.hasErrorText("...");
 view.contains("...");
 ```
+
+If a verification is not fulfilled, an exception will be thrown and the test for the scenario will be marked as failed.
+
