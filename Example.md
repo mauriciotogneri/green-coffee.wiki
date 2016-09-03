@@ -85,4 +85,6 @@ And that's it, now you can create your own tests using Green Coffee. This is how
 
 ![Example](http://i.imgur.com/4rMK1KK.gif)
 
+You can see an example applied to a full app [here](https://github.com/mauriciotogneri/green-coffee/tree/master/testapp/src/androidTest/java/com/mauriciotogneri/greencoffee/testapp/test).
+
 Next chapter: [Installation](https://github.com/mauriciotogneri/green-coffee/wiki/Installation)
