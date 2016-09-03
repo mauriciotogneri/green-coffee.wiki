@@ -1,6 +1,6 @@
 This page contains a small example so you can have a glimpse of how to use and what is possible to do with the library.
 
-Given the following feature written in Gherkin:
+Given the following feature written in [Gherkin](https://github.com/cucumber/cucumber/wiki/Gherkin):
 
 ```gherkin
 Feature: Login screen to authenticate users
@@ -13,7 +13,7 @@ Feature: Login screen to authenticate users
 	     Then I see an error message saying 'Invalid credentials'
 ```
 
-First, create a test that extends from `GreenCoffeeTest` and declare the Activity and the feature that will be used:
+First, create a class that extends from `GreenCoffeeTest` and declare the Activity and the feature that will be used:
 
 ```java
 @RunWith(Parameterized.class)
@@ -43,12 +43,7 @@ public class LoginFeatureTest extends GreenCoffeeTest
 }
 ```
 
-This configuration makes the test work in the following way:
-* The feature will be parsed and all its scenarios will be loaded
-* For each scenario, an instance of the declared activity will be launched
-* The steps definitions passed as parameters in the method `start` will be used to match the steps in the scenarios
-
-The second step is to create a class containing the steps definitions:
+Next, create a class containing the steps definitions:
 
 ```java
 public class LoginSteps extends GreenCoffeeSteps
@@ -86,5 +81,7 @@ public class LoginSteps extends GreenCoffeeSteps
 }
 ```
 
-This is how it looks when you run your instrumentation tests:
+### Example
+This is how it looks when you run a more complex instrumentation test:
+
 ![Example](http://i.imgur.com/4rMK1KK.gif)
