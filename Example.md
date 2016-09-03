@@ -1,16 +1,16 @@
 This page contains a small example so you can have a glimpse of how to use and what is possible to do with the library.
 
-Given the following feature:
+Given the following feature written in Gherkin:
 
 ```gherkin
 Feature: Login screen to authenticate users
 
 	Scenario: Invalid username and password
 	    Given I see an empty login form
-		 When I introduce an invalid username
-		  And I introduce an invalid password
-		  And I press the login button
-		 Then I see an error message saying 'Invalid credentials'
+	     When I introduce an invalid username
+	      And I introduce an invalid password
+	      And I press the login button
+	     Then I see an error message saying 'Invalid credentials'
 ```
 
 First, create a test that extends from `GreenCoffeeTest` and declare the Activity and the feature that will be used:
