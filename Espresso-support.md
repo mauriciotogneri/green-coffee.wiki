@@ -1,0 +1,1 @@
+Green Coffee includes a set of methods that makes more readable the interaction with the UI components.
