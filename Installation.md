@@ -1,4 +1,4 @@
-Add the following dependency to your `build.gradle` file:
+In order to use Green Coffee, add the following dependency to your `build.gradle` file:
 
 ```groovy
 compile 'com.mauriciotogneri:greencoffee:1.0.0'
