@@ -7,9 +7,13 @@ Although you can choose how to interact with the UI once a step definition is in
 These helper methods are used to obtain a reference to an object that can perform operations on a UI element. For example:
 
 ```java
-onViewWithId(R.id.login_input_username);
-onViewWithText(R.string.login_credentials_error);
-onViewWithText("Some text");
+@Given("...")
+public void someMethod()
+{
+    onViewWithId(R.id.login_input_username);
+    onViewWithText(R.string.login_credentials_error);
+    onViewWithText("Some text");
+}
 ```
 
 All these methods return an object of the class `ActionableView`. This object can perform actions on the view or verify some conditions. Let's see some examples:
