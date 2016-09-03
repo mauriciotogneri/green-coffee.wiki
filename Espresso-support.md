@@ -1,4 +1,4 @@
-Although you can choose how to interact with the UI once a step definition is invoked, the library includes a set of methods that make it more readable using [Espresso](https://google.github.io/android-testing-support-library/docs/espresso/). You can choose to use these helper methods or use directly Espresso. A class that extends from `GreenCoffeeSteps` will have access to the following methods:
+Although you can choose how to interact with the UI once a step definition is invoked, the library includes a set of methods that makes it more readable using [Espresso](https://google.github.io/android-testing-support-library/docs/espresso/). You can choose to use these helper methods or use directly Espresso. A class that extends from `GreenCoffeeSteps` will have access to the following methods:
 
 * `onViewWithId(int resourceId)`
 * `onViewWithText(int resourceId)`
@@ -12,4 +12,41 @@ onViewWithText(R.string.login_credentials_error);
 onViewWithText("Some text");
 ```
 
-All these methods return an object of the class `ActionableView`. 
+All these methods return an object of the class `ActionableView`. This object can perform actions on the view or verify some conditions. Let's see some examples:
+
+```java
+ActionableView view = onViewWithId(...);
+
+// action
+view.click();
+view.doubleClick();
+view.longClick();
+view.type("...");
+view.clearText();
+view.scrollTo();
+view.swipeUp();
+view.swipeDown();
+view.swipeLeft();
+view.swipeRight();
+
+// verification
+view.isDisplayed();
+view.isNotDisplayed();
+view.isCompletelyDisplayed();
+view.isEmpty();
+view.isNotEmpty();
+view.isSelected();
+view.isNotSelected();
+view.isChecked();
+view.isNotChecked();
+view.isFocusable();
+view.isNotFocusable();
+view.isClickable();
+view.isEnabled();
+view.isDisabled();
+view.doesNotExist();
+view.hasFocus();
+view.doesNotHaveFocus();
+view.hasErrorText("...");
+view.contains("...");
+```
