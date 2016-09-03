@@ -91,7 +91,7 @@ public static Iterable<Scenario> data() throws IOException
 In the previous example we load the features from a file in the assets folders and we return only the scenarios that have either the tag `@tag1` or `@tag2` (or both). If a scenario in the feature doesn't have any of those tags it will not be executed during the test.
 
 #### Step definitions declaration
-Each test definition should declared only one method with the annotation `@Test`. For example:
+Each test definition should declared only one method with the annotation `@Test`. From the example:
 
 ```java
 @Test
