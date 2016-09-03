@@ -15,6 +15,6 @@ Green Coffee is just the glue that interconnects these three components. This is
 2. For each scenario declared in the feature, the Android platform will automatically create an instance of the Activity that we declared in the test class and run a single test
 3. For each test executed, Green Coffee will automatically match each step in the corresponding scenario with the step definitions declared in the test class
 4. When a step in a scenario matches a method in the step definitions, Green Coffee will invoke that method with the corresponding parameters
-5. Each method invoked will either interact with the UI simulating a user interaction or it will verify that certain conditions are fulfilled
+5. Each method invoked will either interact with the UI simulating a user interaction or verify that certain conditions are fulfilled
 
 Next chapter: [Test definition](https://github.com/mauriciotogneri/green-coffee/wiki/Test-definition)
