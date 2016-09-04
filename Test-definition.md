@@ -17,7 +17,7 @@ public class LoginFeatureTest extends GreenCoffeeTest
     }
 
     @Parameters
-    public static Iterable<Scenario> data() throws IOException
+    public static Iterable<Scenario> scenarios() throws IOException
     {
         return new GreenCoffeeConfig()
                         .withFeatureFromAssets("assets/login.feature")
@@ -67,7 +67,7 @@ To declare the feature that will be used we have to declare a static method with
 
 ```java
 @Parameters
-public static Iterable<Scenario> data() throws IOException
+public static Iterable<Scenario> scenarios() throws IOException
 {
     return new GreenCoffeeConfig()
                     .withFeatureFromAssets("assets/login.feature")
@@ -79,7 +79,7 @@ To return the list of scenarios we use the class `GreenCoffeeConfig`. This class
 
 ```java
 @Parameters
-public static Iterable<Scenario> data() throws IOException
+public static Iterable<Scenario> scenarios() throws IOException
 {
     return new GreenCoffeeConfig()
                     .withFeatureFromAssets("assets/login.feature")
