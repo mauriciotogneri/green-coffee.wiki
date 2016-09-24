@@ -1,4 +1,4 @@
-In essence, Green Coffee is no more than a Cucumber test runner that you can use for your Android instrumentation tests. To understand this better, let's see the main components involved in a test execution:
+In essence, Green Coffee is no more than a Gherkin test runner that you can use for your Android instrumentation tests. To understand this better, let's see the main components involved in a test execution:
 
 ### Feature
 Features are written using the [Gherkin](https://github.com/cucumber/cucumber/wiki/Gherkin) language. Each feature consists of one or more scenarios that describe different situations in order to test that feature. Each scenario consists of steps that will simulate user interactions with the UI.
