@@ -63,6 +63,12 @@ public void someMethod()
 
 If a verification is not fulfilled, an exception will be thrown and the test for the scenario will be marked as failed.
 
+The class `GreenCoffeeSteps` also provides the following methods:
+
+* `string(@StringRes int key)`: returns the string value for the given key
+* `locale()`: return the current Locale used in the test
+* `takeScreenshot(String path)`: takes a screenshot and stores it in the given path
+
 #### Lists
 All the previous methods are used to act on UI components such as `TextView`, `EditText`, `CheckBox`, `Button`, etc. However, when it comes to interact with list views, we need to access elements inside of them in a different way.
 
