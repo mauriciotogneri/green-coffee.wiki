@@ -19,12 +19,12 @@ public class LoginFeatureTest extends GreenCoffeeTest
     @Parameters
     public static Iterable<ScenarioConfig> scenarios() throws IOException
     {
-        return new GreenCoffeeConfig("testapp") // folder to place the screenshot if a test fails
+        return new GreenCoffeeConfig("testapp")
                         .withFeatureFromAssets("assets/login.feature")
                         .scenarios(
                             new Locale("en", "GB"),
                             new Locale("es", "ES")
-                        ); // the locales used to run the scenarios (optional)
+                        );
     }
 
     @Test
