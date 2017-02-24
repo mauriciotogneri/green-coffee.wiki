@@ -11,17 +11,20 @@ public class LoginFeatureTest extends GreenCoffeeTest
     @Rule
     public ActivityTestRule<LoginActivity> activity = new ActivityTestRule<>(LoginActivity.class);
 
-    public LoginFeatureTest(Scenario scenario)
+    public LoginFeatureTest(ScenarioConfig scenarioConfig)
     {
-        super(scenario);
+        super(scenarioConfig);
     }
 
     @Parameters
-    public static Iterable<Scenario> scenarios() throws IOException
+    public static Iterable<ScenarioConfig> scenarios() throws IOException
     {
-        return new GreenCoffeeConfig()
+        return new GreenCoffeeConfig("testapp") // folder to place the screenshot if a test fails
                         .withFeatureFromAssets("assets/login.feature")
-                        .scenarios();
+                        .scenarios(
+                            new Locale("en", "GB"),
+                            new Locale("es", "ES")
+                        ); // the locales used to run the scenarios (optional)
     }
 
     @Test
@@ -35,22 +38,11 @@ public class LoginFeatureTest extends GreenCoffeeTest
 Be aware that all test definitions have to use the annotation `@RunWith(Parameterized.class)`, extend from `GreenCoffeeTest` and have the following constructor:
 
 ```java
-public TestDefinitionClass(Scenario scenario)
+public TestDefinitionClass(ScenarioConfig scenarioConfig)
 {
-    super(scenario);
+    super(scenarioConfig);
 }
 ```
-
-The parent class accepts an optional second parameter to indicate the folder where the screenshots will be stored in case that a scenario fails. For example:
-
-```java
-public TestDefinitionClass(Scenario scenario)
-{
-    super(scenario, "screenshots/login");
-}
-```
-
-In the previous example, if a scenario fails, Green Coffee will automatically take a screenshot and store it in the folder `screenshots/login`. This helps to find the bug by seeing what was on the screen at the moment of failure. If the screenshot folder is no declared, no screenshots will be taken in case of error.
 
 #### Activity declaration
 In the previous example we can see that the tests will be executed using an instance of the activity `LoginActivity`:
@@ -63,23 +55,28 @@ public ActivityTestRule<LoginActivity> activity = new ActivityTestRule<>(LoginAc
 The declared activity will be used just as an entry point for the tests and of course we can start new activities during the tests.
 
 #### Feature declaration
-To declare the feature that will be used we have to declare a static method with the annotation `@Parameters` that returns the list of scenarios that will be used during the tests. In our case:
+To declare the feature that will be used we have to declare a static method with the annotation `@Parameters` that returns the list of scenario configurations that will be used during the tests. In our case:
 
 ```java
 @Parameters
-public static Iterable<Scenario> scenarios() throws IOException
+public static Iterable<ScenarioConfig> scenarios() throws IOException
 {
-    return new GreenCoffeeConfig()
-                    .withFeatureFromAssets("assets/login.feature")
-                    .scenarios();
+    return new GreenCoffeeConfig("testapp") // folder to place the screenshot if a test fails
+                        .withFeatureFromAssets("assets/login.feature")
+                        .scenarios(
+                            new Locale("en", "GB"),
+                            new Locale("es", "ES")
+                        ); // the locales used to run the scenarios (optional)
 }
 ```
+
+The class accepts an optional parameter to indicate the folder where the screenshots will be stored in case that a scenario fails. In the previous example, if a scenario fails, Green Coffee will automatically take a screenshot and store it in the folder `testapp`. This helps to find the bug by seeing what was on the screen at the moment of failure. If the screenshot folder is no declared, no screenshots will be taken in case of error.
 
 To return the list of scenarios we use the class `GreenCoffeeConfig`. This class allows you to load a feature from a string, from a file, from a URL or from an input stream. This class also allows you to filter the scenarios based on their tags, for example:
 
 ```java
 @Parameters
-public static Iterable<Scenario> scenarios() throws IOException
+public static Iterable<ScenarioConfig> scenarios() throws IOException
 {
     return new GreenCoffeeConfig()
                     .withFeatureFromAssets("assets/login.feature")
@@ -89,6 +86,23 @@ public static Iterable<Scenario> scenarios() throws IOException
 ```
 
 In the previous example we load the features from a file in the assets folders and we return only the scenarios that have either the tag `@tag1` or `@tag2` (or both). If a scenario in the feature doesn't have any of those tags it will not be executed during the test.
+
+Finally, the method `scenarios` accepts a list of locales that will be used to run the scenarios. For example:
+
+```java
+@Parameters
+public static Iterable<ScenarioConfig> scenarios() throws IOException
+{
+    return new GreenCoffeeConfig()
+                        .withFeatureFromAssets("assets/login.feature")
+                        .scenarios(
+                            new Locale("en", "GB"),
+                            new Locale("es", "ES")
+                        );
+}
+```
+
+In the previous example, the scenarios will be executed twice: one with the locale in English and the other with the locale in Spanish. If no locales are defined, the default one will be used.
 
 #### Step definitions declaration
 Each test definition should declared only one method with the annotation `@Test`. In our case:
