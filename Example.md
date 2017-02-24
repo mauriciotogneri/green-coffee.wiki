@@ -22,17 +22,20 @@ public class LoginFeatureTest extends GreenCoffeeTest
     @Rule
     public ActivityTestRule<LoginActivity> activity = new ActivityTestRule<>(LoginActivity.class);
 
-    public LoginFeatureTest(Scenario scenario)
+    public LoginFeatureTest(ScenarioConfig scenarioConfig)
     {
-        super(scenario);
+        super(scenarioConfig);
     }
 
     @Parameters
-    public static Iterable<Scenario> scenarios() throws IOException
+    public static Iterable<ScenarioConfig> scenarios() throws IOException
     {
-        return new GreenCoffeeConfig()
+        return new GreenCoffeeConfig("testapp") // folder to place the screenshot if a test fails
                         .withFeatureFromAssets("assets/login.feature")
-                        .scenarios();
+                        .scenarios(
+                            new Locale("en", "GB"),
+                            new Locale("es", "ES")
+                        ); // the locales used to run the scenarios (optional)
     }
 
     @Test
@@ -42,6 +45,8 @@ public class LoginFeatureTest extends GreenCoffeeTest
     }
 }
 ```
+
+If no locales are defined, the default one will be used.
 
 Next, create a class containing the steps definitions:
 
@@ -85,6 +90,6 @@ And that's it, now you can create your own tests using Green Coffee. This is how
 
 ![Example](http://i.imgur.com/4rMK1KK.gif)
 
-You can see an example applied to a full app [here](https://github.com/mauriciotogneri/green-coffee/tree/master/testapp/src/androidTest/java/com/mauriciotogneri/greencoffee/testapp/test).
+You can see an example applied to a full app [here](https://github.com/vndly/green-coffee-example).
 
 Next chapter: [Installation](https://github.com/mauriciotogneri/green-coffee/wiki/Installation)
