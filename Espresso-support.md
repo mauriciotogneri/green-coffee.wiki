@@ -65,6 +65,8 @@ If a verification is not fulfilled, an exception will be thrown and the test for
 
 The class `GreenCoffeeSteps` also provides the following methods:
 
+* `closeKeyboard()`: closes the keyboard
+* `pressBack()`: simulates pressing the back button
 * `string(@StringRes int key)`: returns the string value for the given key
 * `locale()`: return the current Locale used in the test
 * `takeScreenshot(String path)`: takes a screenshot and stores it in the given path
