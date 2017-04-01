@@ -77,7 +77,7 @@ The class accepts an optional parameter to indicate the folder where the screens
 This class also allows you to load a feature from a string, from a file, from a URL or from an input stream. You can filter the scenarios based on their tags, for example:
 
 ```java
-@Parameters
+@Parameters(name = "{0}")
 public static Iterable<ScenarioConfig> scenarios() throws IOException
 {
     return new GreenCoffeeConfig()
@@ -92,7 +92,7 @@ In the previous example we load the features from a file in the assets folders a
 Finally, the method `scenarios` accepts a list of locales that will be used to run the scenarios. For example:
 
 ```java
-@Parameters
+@Parameters(name = "{0}")
 public static Iterable<ScenarioConfig> scenarios() throws IOException
 {
     return new GreenCoffeeConfig()
