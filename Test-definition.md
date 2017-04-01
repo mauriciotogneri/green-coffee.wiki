@@ -16,7 +16,7 @@ public class LoginFeatureTest extends GreenCoffeeTest
         super(scenarioConfig);
     }
 
-    @Parameters
+    @Parameters(name = "{0}")
     public static Iterable<ScenarioConfig> scenarios() throws IOException
     {
         return new GreenCoffeeConfig("testapp")
@@ -58,7 +58,7 @@ The declared activity will be used just as an entry point for the tests and of c
 To declare the feature that will be used we have to declare a static method with the annotation `@Parameters` that returns the list of scenario configurations that will be used during the tests. In our case:
 
 ```java
-@Parameters
+@Parameters(name = "{0}")
 public static Iterable<ScenarioConfig> scenarios() throws IOException
 {
     return new GreenCoffeeConfig("testapp") // folder to place the screenshot if a test fails
