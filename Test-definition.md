@@ -120,7 +120,7 @@ public void test()
 You can use any name for the method as long as it is the only one using the annotation and it must call the method `start` from the parent class. This method accepts a list of classes that contain the step definitions that will be used to match the steps in the scenarios.
 
 #### Before the scenario starts
-The test definition class can override the method `beforeScenarioStarts` which will be called, as its name indicates, before each scenario runs.
+The test definition class can override the method `beforeScenarioStarts` which will be called, as its name indicates, before each scenario starts.
 
 ```java
 @Override
@@ -131,5 +131,16 @@ protected void beforeScenarioStarts(Scenario scenario, Locale locale)
 ```
 
 This is an ideal place to, for example, clear all the application's data in order to perform the test as if it's the first execution.
+
+#### After the scenario ends
+The test definition class can override the method `afterScenarioEnds` which will be called, as its name indicates, after each scenario ends.
+
+```java
+@Override
+protected void afterScenarioEnds(Scenario scenario, Locale locale)
+{
+    // do something
+}
+```
 
 Next chapter: [Step definitions](https://github.com/mauriciotogneri/green-coffee/wiki/Step-definitions)
