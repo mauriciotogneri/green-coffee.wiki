@@ -3,8 +3,14 @@ Although you can choose how to interact with the UI once a step definition is in
 A class that extends from `GreenCoffeeSteps` will have access to the following methods:
 
 * `onViewWithId(int resourceId)`
+* `onViewWithId(@IdRes int resourceId, int index)`
 * `onViewWithText(int resourceId)`
+* `onViewWithText(@StringRes int resourceId, int index)`
 * `onViewWithText(String text)`
+* `onViewWithText(String text, int index)`
+* `onViewChildOf(@IdRes int parentViewId, int index)`
+* `withIndex(Matcher<View> matcher, int index)`
+* `nthChildOf(Matcher<View> parentMatcher, int childPosition)`
 
 These methods are used to obtain a reference to an object that can perform operations on a UI component. For example:
 
@@ -30,7 +36,7 @@ public void someMethod()
     view.click();
     view.doubleClick();
     view.longClick();
-    view.type("...");
+    view.type(String text);
     view.clearText();
     view.scrollTo();
     view.swipeUp();
@@ -56,8 +62,13 @@ public void someMethod()
     view.doesNotExist();
     view.hasFocus();
     view.doesNotHaveFocus();
-    view.hasErrorText("...");
-    view.contains("...");
+    view.hasErrorText(String text);
+    view.contains(Object element);
+    view.doesNotContain(Object element);
+    hasDrawable();
+    doesNotHaveDrawable();
+    check(ViewAssertion viewAssertion);
+    perform(ViewAction viewAction);
 }
 ```
 
