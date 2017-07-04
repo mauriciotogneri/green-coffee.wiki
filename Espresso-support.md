@@ -11,6 +11,7 @@ A class that extends from `GreenCoffeeSteps` will have access to the following m
 * `onViewChildOf(@IdRes int parentViewId, int index)`
 * `withIndex(Matcher<View> matcher, int index)`
 * `nthChildOf(Matcher<View> parentMatcher, int childPosition)`
+* `waitFor(long value, TimeUnit timeUnit)`
 
 These methods are used to obtain a reference to an object that can perform operations on a UI component. For example:
 
