@@ -11,7 +11,6 @@ And the following test instrumentation runner:
 ```groovy
 defaultConfig
 {
-    ...
     testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
 }
 ```
