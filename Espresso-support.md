@@ -93,15 +93,9 @@ public class ContactMatcher extends DataMatcher<Contact, String>
 {
     public ContactMatcher(int resourceId)
     {
-        super(resourceId);
+        super(resourceId, Contact.class);
     }
-
-    @Override
-    public Class<Contact> dataClass()
-    {
-        return Contact.class;
-    }
-
+    
     @Override
     public boolean matches(Contact contact, String content)
     {
@@ -117,7 +111,7 @@ Then we can use it to obtain an object of the class `ActionableData` and perform
 public void someMethod()
 {
     DataMatcher<Contact, String> contactMatcher = new ContactMatcher(R.id.contacts_list_view);
-    ActionableData data = contactMatcher.withContent("...");
+    ActionableData data = contactMatcher.with("...");
 
     data.click();
     data.doubleClick();
