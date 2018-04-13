@@ -72,7 +72,7 @@ public static Iterable<ScenarioConfig> scenarios() throws IOException
 
 To return the list of scenarios we use the class `GreenCoffeeConfig`.
 
-The class accepts an optional parameter to indicate the folder where the screenshots will be stored in case that a scenario fails. In the previous example, if a scenario fails, Green Coffee will automatically take a screenshot and store it in the folder `testapp`. This helps to find the bug by seeing what was on the screen at the moment of failure. If the screenshot folder is not declared, no screenshots will be taken in case of error.
+The class accepts an optional parameter to indicate if it should automatically take a screenshot in case that a scenario fails. Screenshots will be stored in the folder `Android/data/your_package/files/screenshots`. This helps to find the bug by seeing what was on the screen at the moment of failure. If the screenshot folder is not declared, no screenshots will be taken in case of error.
 
 This class also allows you to load a feature from a string, from a file, from a URL or from an input stream. You can filter the scenarios based on their tags, for example:
 
