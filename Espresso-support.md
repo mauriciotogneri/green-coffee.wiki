@@ -81,7 +81,7 @@ The class `GreenCoffeeSteps` also provides the following methods:
 * `pressBack()`: simulates pressing the back button
 * `string(@StringRes int key)`: returns the string value for the given key
 * `locale()`: return the current Locale used in the test
-* `takeScreenshot(String path)`: takes a screenshot and stores it in the given path
+* `takeScreenshot(File file)`: takes a screenshot and stores it in the given file
 
 #### Lists
 All the previous methods are used to act on UI components such as `TextView`, `EditText`, `CheckBox`, `Button`, etc. However, when it comes to interact with list views, we need to access elements inside of them in a different way.
