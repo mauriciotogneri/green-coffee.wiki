@@ -61,7 +61,7 @@ To declare the feature that will be used we have to declare a static method with
 @Parameters(name = "{0}")
 public static Iterable<ScenarioConfig> scenarios() throws IOException
 {
-    return new GreenCoffeeConfig("testapp") // folder to place the screenshot if a test fails
+    return new GreenCoffeeConfig(true) // automatically take a screenshot if a test fails
                         .withFeatureFromAssets("assets/login.feature")
                         .scenarios(
                             new Locale("en", "GB"),
