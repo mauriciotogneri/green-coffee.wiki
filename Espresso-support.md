@@ -119,3 +119,6 @@ public void someMethod()
     data.scrollTo();
 }
 ```
+
+#### Permissions
+In order to accept permission during the execution of a test, the best option is to use the [`GrantPermissionRule`](https://developer.android.com/reference/android/support/test/rule/GrantPermissionRule.html).
